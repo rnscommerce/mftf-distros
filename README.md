@@ -21,9 +21,6 @@ Each build starts from Adobe's own tag of that version, and then:
 - Its dependencies are installed from Adobe's own `composer.lock`, checked as
   if on the lowest PHP that version supports.
 - The patches in `patches/<version>/` are applied:
-  - `action-group-schema.diff`: `mergedActionGroupSchema.xsd` is accepted by
-    libxml 2.12 and later, which reject the schema as Adobe ships it as
-    non-deterministic.
   - `console-lines.diff`: the console splits a generated test at every line
     break, so each step is named on Windows too.
   - `absent-project-autoloader.diff`: the standalone bootstrap loads a
