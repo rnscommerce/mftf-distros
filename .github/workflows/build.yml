@@ -18,10 +18,15 @@ concurrency:
 
 jobs:
   build:
-    # GitHub's own runner: it has the PHP and Composer a build needs.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
+      # The newest PHP any build needs: a build is checked by running it.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
 
       - uses: actions/setup-node@v4
         with:
