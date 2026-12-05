@@ -19,7 +19,7 @@ Each unpacks to a folder named after the archive, with `bin/mftf` inside, and
 Each build starts from Adobe's own tag of that version, and then:
 
 - Its dependencies are installed from Adobe's own `composer.lock`, checked as
-  if on the lowest PHP that version supports.
+  if on the lowest PHP that lock allows.
 - The patches in `patches/<version>/` are applied:
   - `console-lines.diff`: the console splits a generated test at every line
     break, so each step is named on Windows too.
@@ -49,7 +49,7 @@ Every changed file says so at its top, and when. The patches apply with
 
 ## Publishing
 
-`builds.json` names each version's build and the lowest PHP it supports.
+`builds.json` names each version's build and the lowest PHP its lock allows.
 A push to `main` that names a build with no release yet publishes it; one
 already released is left alone. So a change to a patch or to `build.mjs` is
 published by raising the build of each version it changes.
